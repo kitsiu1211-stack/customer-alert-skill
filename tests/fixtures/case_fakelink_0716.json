@@ -1,0 +1,19 @@
+{
+  "date": "2026-07-16",
+  "highlights": ["拓竹科技发布新品动态"],
+  "statistics": {"监控客户": 27, "新动态": 1, "重复过滤": 0},
+  "alerts": [
+    {
+      "company": "拓竹科技",
+      "event_type": "产品发布",
+      "priority": "medium",
+      "confidence_tag": "📰媒体",
+      "title": "拓竹科技发布夏季新品动态",
+      "content": "2026年7月16日，拓竹科技发布夏季新品动态，介绍多款产品升级。",
+      "pub_date": "2026-07-16",
+      "source_url": "http://news.163.com/special/ffad/",
+      "follow_up_script": "看到拓竹的新品动态，产品节奏一直很稳。新品研发和上市的跨部门协同可以试试飞书，方便找个时间交流下？",
+      "dedup_marker": "拓竹科技-夏季新品-产品发布-7-16"
+    }
+  ]
+}

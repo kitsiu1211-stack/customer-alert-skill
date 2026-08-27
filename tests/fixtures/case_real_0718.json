@@ -1,0 +1,87 @@
+{
+  "date": "2026-07-18",
+  "highlights": [
+    "多科电子Blackview加纳首家官方品牌店开业，携手Yango落地非洲市场",
+    "唯迹科技优篮子CW15灵动无线充发布：Qi2磁吸15W+蓝牙多媒体控制"
+  ],
+  "statistics": {
+    "监控客户": 27,
+    "新动态": 2,
+    "重复过滤": 1,
+    "融资": 0,
+    "产品发布": 1,
+    "海外扩张": 1
+  },
+  "alerts": [
+    {
+      "customer": "多科电子",
+      "company": "多科电子",
+      "event_type": "海外扩张",
+      "priority": "medium",
+      "confidence": "媒体",
+      "confidence_tag": "📰媒体",
+      "source_level": "media",
+      "title": "Blackview加纳首家官方品牌店开业，非洲市场布局落地",
+      "content": "2026年7月17日，加纳主流媒体Graphic Online报道，多科电子旗下品牌Blackview在加纳首都阿克拉Madina开出该国首家官方线下品牌店，7月14-15日举办两天开业活动，展示三防智能手机、智能设备、平板、笔记本、穿戴设备及配件全品类。门店位于Madina老Melcom大楼后，提供正品保障与质保服务。Blackview还与本地出行平台Yango Ghana达成合作，为网约车骑手提供适应长时户外工况的三防设备。加纳被视为Blackview非洲长期增长战略的关键一环。",
+      "summary": "加纳首家官方品牌店开业，携手本地出行平台Yango，非洲市场布局落地",
+      "pub_date": "2026-07-17",
+      "event_date": "2026-07-14",
+      "source": "Graphic Online",
+      "source_url": "https://graphiconline.com/business/business-news/chinese-tech-giant-blackview-opens-first-official-brand-store-in-ghana.html",
+      "url": "https://graphiconline.com/business/business-news/chinese-tech-giant-blackview-opens-first-official-brand-store-in-ghana.html",
+      "key_points": [
+        "加纳首家官方品牌店落地首都阿克拉Madina",
+        "全品类展示：三防手机/平板/笔记本/穿戴/配件",
+        "与本地出行平台Yango Ghana合作为骑手供设备",
+        "加纳为Blackview非洲长期增长战略关键市场"
+      ],
+      "details": [
+        "加纳首家官方品牌店落地首都阿克拉Madina",
+        "全品类展示：三防手机/平板/笔记本/穿戴/配件",
+        "与本地出行平台Yango Ghana合作为骑手供设备",
+        "加纳为Blackview非洲长期增长战略关键市场"
+      ],
+      "follow_up_script": "看到Blackview在加纳开出非洲首家品牌店，还和Yango合作给骑手供设备，本地化打法很扎实。海外门店和本地伙伴一多，渠道协同和培训管理就是新课题，飞书在海外团队协作上挺成熟，找个时间交流下？",
+      "script": "看到Blackview在加纳开出非洲首家品牌店，还和Yango合作给骑手供设备，本地化打法很扎实。海外门店和本地伙伴一多，渠道协同和培训管理就是新课题，飞书在海外团队协作上挺成熟，找个时间交流下？",
+      "action_suggestion": "关注跟进：以非洲渠道扩张为话题，探讨海外团队协同与渠道数字化管理需求",
+      "dedup_key": "多科电子-加纳首店-海外扩张-7-18",
+      "dedup_marker": "多科电子-加纳首店-海外扩张-7-18"
+    },
+    {
+      "customer": "唯迹科技",
+      "company": "唯迹科技",
+      "event_type": "产品发布",
+      "priority": "medium",
+      "confidence": "媒体",
+      "confidence_tag": "📰媒体",
+      "source_level": "media",
+      "title": "优篮子推出CW15灵动无线充：Qi2磁吸15W，可粘贴显示器",
+      "content": "2026年7月15日，快科技报道，唯迹科技旗下优篮子Ulanzi推出CW15灵动无线充，新品限时优惠价175元。产品采用长条一体式结构，配套纳米胶可固定于显示器边框，免打孔安装；搭载12N磁吸充电板，兼容Qi2标准，最高15W输出，支持MagSafe机型；机身右侧配实体多媒体旋钮与按键，内置蓝牙模块可切歌、调音量；支架支持翻转，横放时iPhone可开启StandBy待机显示作为桌面副屏。",
+      "summary": "优篮子CW15灵动无线充发布：Qi2磁吸15W+蓝牙多媒体控制，限时175元",
+      "pub_date": "2026-07-15",
+      "event_date": "2026-07-15",
+      "source": "快科技",
+      "source_url": "http://m.toutiao.com/group/7662718190253769226/",
+      "url": "http://m.toutiao.com/group/7662718190253769226/",
+      "key_points": [
+        "Qi2磁吸15W无线充，兼容MagSafe机型",
+        "纳米胶粘贴显示器边框，免打孔安装",
+        "蓝牙多媒体旋钮：切歌/音量调节",
+        "横放触发StandBy待机显示，变身桌面副屏"
+      ],
+      "details": [
+        "Qi2磁吸15W无线充，兼容MagSafe机型",
+        "纳米胶粘贴显示器边框，免打孔安装",
+        "蓝牙多媒体旋钮：切歌/音量调节",
+        "横放触发StandBy待机显示，变身桌面副屏"
+      ],
+      "follow_up_script": "看到优篮子新出的CW15，把无线充、显示器支架和多媒体控制捏在一起，桌面场景的洞察很细腻。新品节奏这么快，研发和上市的跨部门协同可以试试飞书，方便交流下？",
+      "script": "看到优篮子新出的CW15，把无线充、显示器支架和多媒体控制捏在一起，桌面场景的洞察很细腻。新品节奏这么快，研发和上市的跨部门协同可以试试飞书，方便交流下？",
+      "action_suggestion": "常规跟进：以新品节奏为话题，探讨研发-上市协同工具需求",
+      "dedup_key": "唯迹科技-CW15无线充-产品发布-7-18",
+      "dedup_marker": "唯迹科技-CW15无线充-产品发布-7-18"
+    }
+  ],
+  "evaluator_score": 100,
+  "pass_count": 2
+}

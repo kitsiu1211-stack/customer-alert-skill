@@ -1,0 +1,74 @@
+{
+  "case_dedup_0717_daily.expected.json": {
+    "fixture": "case_dedup_0717",
+    "history": "history_dedup_0717.md",
+    "mode": "daily",
+    "total_score": 79,
+    "errors": 1,
+    "warnings": 1
+  },
+  "case_fakelink_0716_daily.expected.json": {
+    "fixture": "case_fakelink_0716",
+    "history": "history_empty.md",
+    "mode": "daily",
+    "total_score": 97,
+    "errors": 2,
+    "warnings": 1
+  },
+  "case_real_0718_daily.expected.json": {
+    "fixture": "case_real_0718",
+    "history": "history_empty.md",
+    "mode": "daily",
+    "total_score": 100,
+    "errors": 0,
+    "warnings": 0
+  },
+  "case_clean_daily.expected.json": {
+    "fixture": "case_clean",
+    "history": "history_empty.md",
+    "mode": "daily",
+    "total_score": 100,
+    "errors": 0,
+    "warnings": 0
+  },
+  "case_oldnews_daily.expected.json": {
+    "fixture": "case_oldnews",
+    "history": "history_empty.md",
+    "mode": "daily",
+    "total_score": 60,
+    "errors": 1,
+    "warnings": 0
+  },
+  "case_brand_daily.expected.json": {
+    "fixture": "case_brand",
+    "history": "history_empty.md",
+    "mode": "daily",
+    "total_score": 57,
+    "errors": 1,
+    "warnings": 1
+  },
+  "case_heartbeat_daily.expected.json": {
+    "fixture": "case_heartbeat",
+    "history": "history_empty.md",
+    "mode": "daily",
+    "total_score": 100,
+    "errors": 0,
+    "warnings": 0
+  },
+  "case_heartbeat_heartbeat.expected.json": {
+    "fixture": "case_heartbeat",
+    "history": "history_empty.md",
+    "mode": "heartbeat",
+    "total_score": 60,
+    "errors": 1,
+    "warnings": 0
+  },
+  "case_mixed_daily.expected.json": {
+    "fixture": "case_mixed",
+    "history": "history_dedup_0717.md",
+    "mode": "daily",
+    "total_score": 79,
+    "errors": 1,
+    "warnings": 1
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "date": "2026-07-17",
+  "highlights": ["拓竹科技重庆首店开业", "唯迹科技CW15无线充发布"],
+  "statistics": {"监控客户": 27, "新动态": 2, "重复过滤": 0},
+  "alerts": [
+    {
+      "company": "拓竹科技",
+      "event_type": "渠道扩张",
+      "priority": "high",
+      "priority_icon": "🎯",
+      "confidence_tag": "📰媒体",
+      "title": "拓竹科技重庆首家线下体验店在万象城开业",
+      "content": "2026年7月17日，拓竹科技重庆首家线下体验店在万象城开业，展示X2D/P2S/A1C/H2D等多款3D打印机，设AI拍照建模区和亲子造物课堂。",
+      "pub_date": "2026-07-17",
+      "source_url": "http://m.toutiao.com/group/7527600000000000000/",
+      "follow_up_script": "看到拓竹重庆首店开业，从货架陈列走到沉浸式体验，线下渠道越铺越广。门店一多，跨区域的陈列培训和活动协同就是新课题，飞书在零售团队协作上挺成熟，找个时间交流下？",
+      "dedup_marker": "拓竹科技-重庆首店-渠道扩张"
+    },
+    {
+      "company": "唯迹科技",
+      "event_type": "产品发布",
+      "priority": "medium",
+      "confidence_tag": "📰媒体",
+      "title": "优篮子推出CW15灵动无线充：Qi2磁吸15W",
+      "content": "2026年7月15日，唯迹科技旗下优篮子Ulanzi推出CW15灵动无线充，新品限时优惠价175元，兼容Qi2标准。",
+      "pub_date": "2026-07-15",
+      "source_url": "http://m.toutiao.com/group/7662718190253769226/",
+      "follow_up_script": "看到优篮子新出的CW15，把无线充和多媒体控制捏在一起，桌面场景的洞察很细腻。新品节奏这么快，研发协同可以试试飞书，方便交流下？",
+      "dedup_marker": "唯迹科技-CW15无线充-产品发布-7-18"
+    }
+  ]
+}
