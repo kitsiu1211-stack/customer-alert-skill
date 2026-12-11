@@ -51,7 +51,7 @@ EVENT_WORDS = cfg_get("event_words")
 # 公司品牌别名映射：中文公司名 → 英文品牌名集合
 # 这些品牌名是公司自身的商标/品牌，同公司不同新闻必然共现，
 # 不能作为去重实体（否则同公司任意两条新闻都会匹配）
-# 2026-08-22 修复：COROS 未被排除导致 PACE 4 冰晶配色 vs APEX 4×SATISFY 联名误判重复
+# 2026-08-22 修复：XUNHE 未被排除导致 同公司两款不同产品被误判为重复
 # v2.1.0：改从 config/customers.json 读取（company_brand_aliases）
 COMPANY_BRAND_ALIASES = cfg_get("company_brand_aliases")
 
@@ -152,12 +152,12 @@ def extract_core_entities(text: str, company: str = "") -> set:
     company_excludes = set()
     if company:
         company_excludes.add(company.lower())
-        # 提取公司名中的英文部分（如 "机智连接(PLAUD)" → "plaud"）
+        # 提取公司名中的英文部分（如 "听澜连接(TINGL)" → "tingl"）
         en_parts = re.findall(r'[A-Za-z][A-Za-z0-9]{2,}', company)
         for part in en_parts:
             company_excludes.add(part.lower())
 
-    # 排除公司品牌别名（COROS=高驰运动, PLAUD=机智连接 等）
+    # 排除公司品牌别名（XUNHE=迅衡运动, TINGL=听澜连接 等）
     # 这些是公司自身商标，同公司不同新闻必然共现，不能作为去重实体
     for alias_company, aliases in COMPANY_BRAND_ALIASES.items():
         if alias_company in company or company in alias_company:
@@ -168,7 +168,7 @@ def extract_core_entities(text: str, company: str = "") -> set:
                       'ai', 'pro', 'note', 'max', 'air', 'team', 'red', 'dot', 'server', 'ces', 'arr',
                       'buy', 'best', 'mcp', 'app', 'api', 'usb', 'new', 'get', 'set', 'top', 'via',
                       # 通用硬件/技术缩写（2026-08-22 修复：gps/gnss/amoled 等在同公司不同产品
-                      # 新闻中必然共现，仅凭它们匹配会导致 PACE 4 冰晶配色 vs APEX 4×SATISFY 误判）
+                      # 新闻中必然共现，仅凭它们匹配会把同公司的不同产品误判为重复）
                       'gps', 'gnss', 'amoled', 'oled', 'lcd', 'led', 'nfc', 'ble', 'rtk', 'vrm',
                       'pwm', 'soc', 'mcu', 'pcb', 'ems', 'oem', 'odm', 'fpc', 'pcba', 'wifi',
                       'bluetooth', 'mesh', 'iot', 'dc', 'ac', 'pd', 'qc', 'type'}
@@ -238,13 +238,13 @@ GENERIC_ACTION_WORDS = {
 def normalize_company(name: str) -> str:
     """
     归一化公司名用于跨格式匹配：
-    - NFKC：全角括号/空格/字符 → 半角（机智连接（PLAUD） → 机智连接(PLAUD)）
-    - 去掉括号及其中内容（机智连接(PLAUD) → 机智连接）
+    - NFKC：全角括号/空格/字符 → 半角（听澜连接（TINGL） → 听澜连接(TINGL)）
+    - 去掉括号及其中内容（听澜连接(TINGL) → 听澜连接）
     - 小写化、去空白
 
-    历史教训（2026-07-18 PLAUD 重复推送）：历史记录写作"机智连接(PLAUD)"（半角），
-    当日 alert 写作"机智连接（PLAUD）"（全角），精确相等判断直接短路全部五层匹配，
-    导致同一 Best Buy 事件 7/17、7/18 连推两次。
+    历史教训（2026-07-18 TINGL 重复推送）：历史记录写作"听澜连接(TINGL)"（半角），
+    当日 alert 写作"听澜连接（TINGL）"（全角），精确相等判断直接短路全部五层匹配，
+    导致同一 北市商超 事件 7/17、7/18 连推两次。
     """
     if not name:
         return ""
@@ -254,7 +254,7 @@ def normalize_company(name: str) -> str:
 
 
 def same_company(a: str, b: str) -> bool:
-    """归一化后相等，或互相包含（应对 '拓竹' vs '拓竹科技' 类写法漂移）"""
+    """归一化后相等，或互相包含（应对 '星澜' vs '星澜智造' 类写法漂移）"""
     na, nb = normalize_company(a), normalize_company(b)
     if not na or not nb:
         return False
@@ -311,7 +311,7 @@ def check_duplicate(alert: Dict, pushed_alerts: List[Dict], current_date: dateti
             overlap = alert_entities & hist_entities
             # 同公司+核心实体交集≥2 → 极大概率是同一事件
             if len(overlap) >= 2:
-                # 城市冲突守卫（2026-08-15 修复）：产品型号（X2D/P2S/H2D 等）在同公司
+                # 城市冲突守卫（2026-08-15 修复）：产品型号（XL2/XL3/XL7 等）在同公司
                 # 不同门店开业新闻中必然共现，仅凭型号交集会把"广州首店"误判为"重庆首店"
                 # 的重复。与层2一致：两条文本提及不同城市且无交集时，跳过层0匹配。
                 alert_cities_l0 = {c for c in CITIES if c in content}
@@ -362,7 +362,7 @@ def check_duplicate(alert: Dict, pushed_alerts: List[Dict], current_date: dateti
 
         # 层3：关键实体匹配（扩展动作词）
         # 防误判（2026-07-21 修复）：交集≥2 时要求至少 1 个非泛动作词。
-        # 事故：拓竹×meland 亲子乐园合作被 7-9 影石 MakerWorld 记录拦截，
+        # 事故：星澜×示例乐园 亲子乐园合作被 7-9 影核 XingworldX 记录拦截，
         # 交集仅为 {"联名","合作"} 两个泛动作词——此类词在同公司不同事件中必然高频共现，
         # 仅靠它们命中会阻塞该客户 30 天内所有合作类新闻。
         alert_keywords = extract_keywords(content)

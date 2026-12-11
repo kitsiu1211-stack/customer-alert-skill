@@ -35,7 +35,7 @@ Hermes:  ~/.hermes/skills/.../customer-alert/
 - `brand_blacklist`：品牌混淆防护（如你们有两家名字相近的客户/非客户品牌）
 - `cities` / `venues` / `known_products`：去重用，一般不用动
 
-> 配置文件缺失/损坏时自动回退内置默认（原 28 家客户），不会报错。
+> 配置文件缺失/损坏时自动回退内置默认（内置虚构示例客户），不会报错。
 
 ### 3. 验证安装
 

@@ -5,7 +5,7 @@
 受控条件（保证基线永久可复现）：
 - 固定时钟：2026-07-18 12:00:00
 - 每个 fixture 使用独立的冻结历史文件（tests/fixtures/history_*.md）
-- 网络打桩：fake urlopen，graphiconline 返回含 Blackview 的 HTML，其余返回通用 HTML
+- 网络打桩：fake urlopen，示例门店页返回含 Beiyan 的 HTML，其余返回通用 HTML
 
 用法：python3 tests/capture_baseline.py
 输出：tests/baseline/<case>[_<mode>].expected.json
@@ -53,7 +53,7 @@ class FakeResponse:
 
 def make_fake_urlopen():
     html_map = {
-        "graphiconline.com": "<html><body>Blackview opens first official brand store in Ghana</body></html>",
+        "example.com/news/beiyan-first-store": "<html><body>Beiyan opens an example brand store</body></html>",
     }
 
     def fake_urlopen(req, timeout=None):

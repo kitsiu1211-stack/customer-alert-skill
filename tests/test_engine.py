@@ -139,9 +139,9 @@ class TestRunStage:
         """mutated_ctx 在插件间传递（research 过滤后 alerts 减少）"""
         engine = HookEngine(dimensions=DIMENSIONS)
         ctx = make_ctx(alerts=[
-            {"company": "信诚创新", "content": "倍思新品", "title": "", "pub_date": "2026-07-17"},
-            {"company": "拓竹科技", "content": "2026年7月17日新品", "title": "", "pub_date": "2026-07-17"},
+            {"company": "澄光创新", "content": "澄光电新品", "title": "", "pub_date": "2026-07-17"},
+            {"company": "星澜智造", "content": "2026年7月17日新品", "title": "", "pub_date": "2026-07-17"},
         ])
         ctx, results = engine.run_stage("research", "pre", ctx)
         assert len(ctx.data["alerts"]) == 1
-        assert ctx.data["alerts"][0]["company"] == "拓竹科技"
+        assert ctx.data["alerts"][0]["company"] == "星澜智造"

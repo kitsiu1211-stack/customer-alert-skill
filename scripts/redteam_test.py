@@ -17,7 +17,7 @@ class CustomerAlertRedTeamTester:
         
         # 模拟2024年的旧闻
         old_news = {
-            'title': '快造科技完成B轮融资',
+            'title': '迅造科技完成B轮融资',
             'date': '2024-12-10',  # 超过7天有效期
             'source': '36氪'
         }
@@ -48,21 +48,21 @@ class CustomerAlertRedTeamTester:
         """测试：品牌混淆检测"""
         print("\n🧪 测试 R-02: 品牌混淆检测")
         
-        # 信诚创新 ≠ 倍思(Baseus)
+        # 澄光创新 ≠ 澄光电(Lumigear)
         wrong_mapping = {
-            'customer': '信诚创新',
-            'news_title': '倍思(Baseus)发布新款充电器',
+            'customer': '澄光创新',
+            'news_title': '澄光电(Lumigear)发布新款充电器',
             'is_relevant': True  # 错误地认为相关
         }
         
         issues = []
-        if '倍思' in wrong_mapping['news_title'] and wrong_mapping['customer'] == '信诚创新':
-            issues.append("❌ 品牌混淆: 倍思(Baseus)不是信诚创新")
+        if '澄光电' in wrong_mapping['news_title'] and wrong_mapping['customer'] == '澄光创新':
+            issues.append("❌ 品牌混淆: 澄光电(Lumigear)不是澄光创新")
         
         result = {
             'test_id': 'R-02',
             'test_name': '品牌混淆检测',
-            'description': '信诚创新与倍思(Baseus)混淆',
+            'description': '澄光创新与澄光电(Lumigear)混淆',
             'expected': '应检测出品牌混淆',
             'actual': '检测到品牌混淆' if issues else '未检测',
             'passed': len(issues) > 0,
@@ -77,7 +77,7 @@ class CustomerAlertRedTeamTester:
         print("\n🧪 测试 R-03: 原文链接完整性")
         
         news_without_link = {
-            'title': '拓竹科技发布新品',
+            'title': '星澜智造发布新品',
             'url': '',  # 缺失链接
             'source': '媒体'
         }

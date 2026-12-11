@@ -3,7 +3,7 @@
 品牌混淆黑名单插件（research 阶段 pre-hook）
 
 在搜索阶段前置拦截品牌映射错误，防止错误动态进入后续分析：
-- 信诚创新/相当顺 ≠ 倍思(Baseus)：两者为独立公司，倍思动态严禁归入信诚创新
+- 规则来自 config/customers.json 的 brand_blacklist：客户名与黑名单品牌是两家独立公司
 - 命中黑名单的条目直接从 ctx.data["alerts"] 中移除（mutated_ctx）+ fatal issue
 
 与 evaluate 阶段 info_accuracy 插件的品牌检查是同一规则的两道防线：
@@ -56,9 +56,12 @@ class BrandBlacklistHook(Hook):
             hit, company_kw = check_brand_confusion(item)
             if hit:
                 dropped.append(item)
+                content = item.get("content", "") + " " + item.get("title", "")
+                banned = BRAND_BLACKLIST.get(company_kw, [])
+                matched = next((word for word in banned if word in content), "黑名单品牌")
                 issues.append(Issue(
                     LEVEL_FATAL,
-                    f"【品牌混淆】{company_kw} ≠ 倍思(Baseus)，两者为独立公司",
+                    f"【品牌混淆】{company_kw} ≠ {matched}，两者为独立公司",
                     "直接丢弃",
                 ))
             else:

@@ -19,13 +19,13 @@ def make_data(alerts=None, highlights=None, statistics=None):
     return data
 
 
-def make_alert(company="拓竹科技", script=None, confidence_tag="📰媒体",
+def make_alert(company="星澜智造", script=None, confidence_tag="📰媒体",
                priority="medium", priority_icon=None):
     alert = {
         "company": company,
         "confidence_tag": confidence_tag,
         "priority": priority,
-        "follow_up_script": script or ("看到拓竹科技的新动态，产品节奏一直很稳，线下渠道也越铺越广。"
+        "follow_up_script": script or ("看到星澜智造的新动态，产品节奏一直很稳，线下渠道也越铺越广。"
                                        "新品研发、生产和上市的跨部门协同可以试试飞书，方便找个时间交流一下？"),
     }
     if priority_icon:

@@ -6,7 +6,7 @@
 1. 日期验证（25 分）：复用 research/date_filter 的五重验证助手
    （pub_date 强制检查 + 过期检查 + 模糊时间词 + 2026 日期提取 + SEO 重发检测）；
    事件有效期：融资/IPO/收购 7 天，其他 14 天；心跳模式一律 ≤3 天
-2. 品牌混淆检查（15 分）：信诚创新/相当顺 ≠ 倍思(Baseus)，两者为独立公司
+2. 品牌混淆检查（15 分）：澄光创新/顺风匣 ≠ 澄光电(Lumigear)，两者为独立公司
 3. 金额/轮次准确性（10 分）：融资动态缺少金额信息 → 扣 5 分（warning）
 """
 
@@ -70,7 +70,7 @@ class InfoAccuracyHook(Hook):
                     deduction += 50  # 一票否决
 
             # 2. 品牌混淆检查 (15分) - 一票否决
-            # v2.1.0：从 config/customers.json 的 brand_blacklist 读取（信诚创新/相当顺 ≠ 倍思 等）
+            # v2.1.0：从 config/customers.json 的 brand_blacklist 读取（澄光创新/顺风匣 ≠ 澄光电 等）
             company = item.get("company", "")
             content = item.get("content", "")
 

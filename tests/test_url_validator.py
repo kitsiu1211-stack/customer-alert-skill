@@ -26,12 +26,12 @@ def make_ctx(alerts):
     )
 
 
-def make_alert(company="拓竹科技", url=None):
+def make_alert(company="星澜智造", url=None):
     alert = {
         "company": company,
         "event_type": "产品发布",
-        "content": "2026年7月16日，拓竹科技发布新品",
-        "title": "拓竹科技发布新品",
+        "content": "2026年7月16日，星澜智造发布新品",
+        "title": "星澜智造发布新品",
     }
     if url is not None:
         alert["source_url"] = url
@@ -56,8 +56,8 @@ class TestGenericUrl:
 
     @pytest.mark.parametrize("url", [
         "https://36kr.com/p/123456789",
-        "https://graphiconline.com/business/business-news/blackview-opens-store.html",
-        "http://m.toutiao.com/group/7662718190253769226/",
+        "https://example.com/news/beiyan-first-store.html",
+        "http://m.toutiao.com/group/1000000000000000001/",
     ])
     def test_article_urls_pass(self, url):
         assert is_generic_url(url) is False
@@ -103,15 +103,15 @@ class TestContentMatch:
     def test_js_whitelist_skips_content_match(self):
         issues = []
         assert verify_url_content_match(
-            "http://m.toutiao.com/group/123/", "拓竹科技", "拓竹科技发布新品", issues
+            "http://m.toutiao.com/group/123/", "星澜智造", "星澜智造发布新品", issues
         ) is True
         assert issues == []
 
     def test_alias_match_passes(self):
-        """打桩 graphiconline 返回含 Blackview 的 HTML → 多科电子别名匹配通过"""
+        """打桩示例页返回含 Beiyan 的 HTML → 北岩电子别名匹配通过"""
         issues = []
         assert verify_url_content_match(
-            "https://graphiconline.com/business/blackview.html", "多科电子", "多科电子开店", issues
+            "https://example.com/news/beiyan-first-store.html", "北岩电子", "北岩电子开店", issues
         ) is True
 
     def test_no_alias_match_fails(self):
@@ -123,7 +123,7 @@ class TestContentMatch:
         """
         issues = []
         assert verify_url_content_match(
-            "https://example.com/news/123", "拓竹科技", "拓竹科技发布新品", issues
+            "https://example.com/news/123", "星澜智造", "星澜智造发布新品", issues
         ) is False
 
 
@@ -139,8 +139,8 @@ class TestHookIntegration:
     def test_multiple_alerts_accumulate_deductions(self):
         """两条 alert 各有 URL 问题 → 扣分累加"""
         ctx = make_ctx([
-            make_alert(company="拓竹科技", url=None),
-            make_alert(company="唯迹科技", url="http://news.163.com/special/ffad/"),
+            make_alert(company="星澜智造", url=None),
+            make_alert(company="青迹科技", url="http://news.163.com/special/ffad/"),
         ])
         result = UrlValidatorHook().run(ctx)
         assert result.deductions == {"completeness": 20}
