@@ -4,7 +4,7 @@ Customer Alert Send Card — 硬门禁发送脚本（v2.1 新增）
 
 根因（2026-08-05 事故）：evaluator.py 已在评分<80时 exit(1)，但 Agent 在
 心跳会话中绕过 evaluator 直接调用 lark-cli im +messages-send，导致 0/100 ❌
-的卡片仍被推送（拓竹亿能智光 16:00+17:59 重复推送）。
+的卡片仍被推送（示例客户的同一新闻在 16:00 与 17:59 被重复推送）。
 
 本脚本是**硬约束**：读取 evaluator 输出 JSON 的 total_score，<80 物理阻止发送。
 SKILL.md 强制要求：发送卡片必须经本脚本，禁止 Agent 直接调 lark-cli im。

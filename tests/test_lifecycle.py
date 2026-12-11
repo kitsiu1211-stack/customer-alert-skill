@@ -27,7 +27,7 @@ class TestHistoryWriter:
         """未实际推送 → 不写历史（HEARTBEAT Step 8 红线）"""
         history = tmp_path / "history.md"
         ctx = make_ctx(
-            alerts=[{"company": "拓竹科技", "event_type": "产品发布", "content": "新品"}],
+            alerts=[{"company": "星澜智造", "event_type": "产品发布", "content": "新品"}],
             shared={"sent": False},
             config={"history_path": str(history)},
         )
@@ -39,11 +39,11 @@ class TestHistoryWriter:
         history = tmp_path / "history.md"
         ctx = make_ctx(
             alerts=[{
-                "company": "拓竹科技",
+                "company": "星澜智造",
                 "event_type": "渠道扩张",
                 "content": "重庆首店开业",
                 "summary": "重庆首店开业",
-                "dedup_marker": "拓竹科技-重庆首店-渠道扩张",
+                "dedup_marker": "星澜智造-重庆首店-渠道扩张",
             }],
             shared={"sent": True, "source_label": "定时任务 08:05 早报"},
             config={"history_path": str(history)},
@@ -53,7 +53,7 @@ class TestHistoryWriter:
         content = history.read_text(encoding="utf-8")
         assert "# Customer Alerts History" in content
         assert "## 2026-07-18 客户动态推送记录（定时任务 08:05 早报）" in content
-        assert "| 拓竹科技 | 渠道扩张 | 重庆首店开业 | 2026-07-18 12:00 | 拓竹科技-重庆首店-渠道扩张 |" in content
+        assert "| 星澜智造 | 渠道扩张 | 重庆首店开业 | 2026-07-18 12:00 | 星澜智造-重庆首店-渠道扩张 |" in content
         assert ctx.shared["history_written"] == 1
 
     def test_format_entry_escapes_pipe(self):
@@ -88,7 +88,7 @@ class TestErrorLogger:
         errors_file = tmp_path / "errors.md"
         ctx = make_ctx(
             shared={
-                "errors": ["【品牌混淆】信诚创新 ≠ 倍思", "【旧闻过滤失败】拓竹科技"],
+                "errors": ["【品牌混淆】澄光创新 ≠ 澄光电", "【旧闻过滤失败】星澜智造"],
                 "failure_reason": "质检打回（总分 57）",
             },
             config={"errors_path": str(errors_file)},
@@ -98,7 +98,7 @@ class TestErrorLogger:
         content = errors_file.read_text(encoding="utf-8")
         assert "# Customer Alerts Errors" in content
         assert "质检打回（总分 57）" in content
-        assert "【品牌混淆】信诚创新 ≠ 倍思" in content
+        assert "【品牌混淆】澄光创新 ≠ 澄光电" in content
         assert ctx.shared["errors_logged"] == 2
 
 
@@ -117,12 +117,12 @@ class TestHistoryWriterPosition:
             "## 2026-07-17 客户动态推送记录（Heartbeat 20:52）\n\n"
             "| 客户 | 事件类型 | 核心内容 | 推送时间 | 去重标记 |\n"
             "|------|---------|---------|---------|---------|\n"
-            "| 拓竹科技 | 渠道扩张 | 重庆首店开业 | 2026-07-17 20:52 | 拓竹-重庆-渠道 |\n",
+            "| 星澜智造 | 渠道扩张 | 重庆首店开业 | 2026-07-17 20:52 | 星澜-重庆-渠道 |\n",
             encoding="utf-8",
         )
         ctx = make_ctx(
-            alerts=[{"company": "千分一智能", "event_type": "IPO终止",
-                     "summary": "撤回创业板IPO申请", "dedup_marker": "千分一-创业板撤回-IPO终止"}],
+            alerts=[{"company": "毫厘智造", "event_type": "IPO终止",
+                     "summary": "撤回创业板IPO申请", "dedup_marker": "毫厘-创业板撤回-IPO终止"}],
             shared={"sent": True, "source_label": "Heartbeat 22:06"},
             config={"history_path": str(history)},
         )
@@ -130,8 +130,8 @@ class TestHistoryWriterPosition:
         assert result.passed
 
         content = history.read_text(encoding="utf-8")
-        idx_new = content.index("千分一智能")
-        idx_old = content.index("拓竹科技")
+        idx_new = content.index("毫厘智造")
+        idx_old = content.index("星澜智造")
         assert idx_new < idx_old, "新记录必须插入在旧记录之前（最新在前）"
         assert content.startswith("# Customer Alerts History"), "文件标题必须保留在首行"
 

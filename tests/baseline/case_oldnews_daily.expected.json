@@ -18,16 +18,16 @@
   "duplicates_filtered": [],
   "clean_alerts": [
     {
-      "company": "快造科技",
+      "company": "迅造科技",
       "event_type": "产品发布",
       "priority": "medium",
       "confidence_tag": "📰媒体",
-      "title": "快造科技Snapmaker发布固件升级",
-      "content": "2026年7月8日，快造科技Snapmaker发布固件升级，优化打印稳定性。",
+      "title": "迅造科技XunzaoPro发布固件升级",
+      "content": "2026年7月8日，迅造科技XunzaoPro发布固件升级，优化打印稳定性。",
       "pub_date": "2026-07-08",
       "source_url": "http://m.toutiao.com/group/7555500000000000000/",
-      "follow_up_script": "看到Snapmaker固件升级，打印稳定性这个用户痛点抓得准。产品迭代节奏这么快，研发协同可以试试飞书，方便交流下？",
-      "dedup_marker": "快造科技-固件升级-产品发布-7-8"
+      "follow_up_script": "看到XunzaoPro固件升级，打印稳定性这个用户痛点抓得准。产品迭代节奏这么快，研发协同可以试试飞书，方便交流下？",
+      "dedup_marker": "迅造科技-固件升级-产品发布-7-8"
     }
   ],
   "conclusion": "❌ 打回（禁止发送）",

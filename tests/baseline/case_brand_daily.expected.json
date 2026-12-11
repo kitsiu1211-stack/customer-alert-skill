@@ -10,26 +10,26 @@
   "errors": [
     {
       "severity": "critical",
-      "message": "【品牌混淆】信诚创新 与 倍思 为独立公司/品牌，严禁混淆",
+      "message": "【品牌混淆】澄光创新 与 澄光电 为独立公司/品牌，严禁混淆",
       "action": "直接丢弃"
     }
   ],
   "warnings": [
-    "信诚创新: 话术长度48字，不在50-200字范围内"
+    "澄光创新: 话术长度48字，不在50-200字范围内"
   ],
   "duplicates_filtered": [],
   "clean_alerts": [
     {
-      "company": "信诚创新",
+      "company": "澄光创新",
       "event_type": "产品发布",
       "priority": "medium",
       "confidence_tag": "📰媒体",
-      "title": "倍思发布新款氮化镓充电器",
-      "content": "2026年7月17日，倍思Baseus发布新款氮化镓充电器，支持多口快充。",
+      "title": "澄光电发布新款氮化镓充电器",
+      "content": "2026年7月17日，澄光电Lumigear发布新款氮化镓充电器，支持多口快充。",
       "pub_date": "2026-07-17",
       "source_url": "http://m.toutiao.com/group/7533300000000000000/",
       "follow_up_script": "看到新款充电器发布，快充赛道竞争白热化。新品上市节奏这么快，跨部门协同可以试试飞书，方便交流下？",
-      "dedup_marker": "信诚创新-充电器-产品发布-7-17"
+      "dedup_marker": "澄光创新-充电器-产品发布-7-17"
     }
   ],
   "conclusion": "❌ 打回（禁止发送）",

@@ -18,16 +18,16 @@
   "duplicates_filtered": [],
   "clean_alerts": [
     {
-      "company": "雷鸟网络",
+      "company": "岚镜网络",
       "event_type": "产品发布",
       "priority": "medium",
       "confidence_tag": "📰媒体",
-      "title": "雷鸟Air 3眼镜渠道动态",
-      "content": "2026年7月14日，雷鸟网络Air 3眼镜在多个渠道铺开销售。",
+      "title": "岚镜Neo-3眼镜渠道动态",
+      "content": "2026年7月14日，岚镜网络Neo-3眼镜在多个渠道铺开销售。",
       "pub_date": "2026-07-14",
       "source_url": "http://m.toutiao.com/group/7544400000000000000/",
-      "follow_up_script": "看到雷鸟Air 3渠道铺开，AR眼镜起量了。渠道一多，销售和运营的协同就是新课题，飞书在这方面挺成熟，找个时间交流下？",
-      "dedup_marker": "雷鸟网络-Air3渠道-产品发布-7-14"
+      "follow_up_script": "看到岚镜Neo-3渠道铺开，AR眼镜起量了。渠道一多，销售和运营的协同就是新课题，飞书在这方面挺成熟，找个时间交流下？",
+      "dedup_marker": "岚镜网络-Air3渠道-产品发布-7-14"
     }
   ],
   "conclusion": "❌ 打回（禁止发送）",
